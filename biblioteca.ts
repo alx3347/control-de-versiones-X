@@ -16,6 +16,7 @@ export function mostrarLibros(libros: Libro[]): void {
   }
 }
 
+
 export function prestarLibro(id: number): void {
   const libro = libros.find((libro) => libro.id === id);
 
@@ -37,4 +38,12 @@ export function prestarLibro(id: number): void {
   libro.disponible = false;
   prestamosActivos++;
   console.log(`Se prestó el libro "${libro.titulo}".`);
+
+function buscarLibro(titulo: string): Libro | undefined {
+
+    return libros.find(libro =>
+        libro.titulo.toLowerCase() === titulo.toLowerCase()
+    );
+
+
 }
