@@ -16,10 +16,34 @@ export function mostrarLibros(libros: Libro[]): void {
   }
 }
 
+
+export function prestarLibro(id: number): void {
+  const libro = libros.find((libro) => libro.id === id);
+
+  if (!libro) {
+    console.log(`No se encontró un libro con el ID ${id}.`);
+    return;
+  }
+
+  if (!libro.disponible) {
+    console.log(`El libro "${libro.titulo}" no está disponible.`);
+    return;
+  }
+
+  if (prestamosActivos >= LIMITE_PRESTAMOS) {
+    console.log("Se alcanzó el límite de préstamos.");
+    return;
+  }
+
+  libro.disponible = false;
+  prestamosActivos++;
+  console.log(`Se prestó el libro "${libro.titulo}".`);
+
 function buscarLibro(titulo: string): Libro | undefined {
 
     return libros.find(libro =>
         libro.titulo.toLowerCase() === titulo.toLowerCase()
     );
+
 
 }
