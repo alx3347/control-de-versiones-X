@@ -15,3 +15,11 @@ export function mostrarLibros(libros: Libro[]): void {
     console.log(`[${libro.id}] "${libro.titulo}" — ${libro.autor} (${estado})`);
   }
 }
+
+function buscarLibro(titulo: string): Libro | undefined {
+
+    return libros.find(libro =>
+        libro.titulo.toLowerCase() === titulo.toLowerCase()
+    );
+
+}
